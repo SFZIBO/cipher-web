@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cipher Explorer | Edukasi Kriptografi</title>
+    <meta name="description"
+        content="Aplikasi enkripsi dan dekripsi interaktif untuk belajar algoritma kriptografi klasik dan modern secara visual.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-theme">
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <span class="icon">🔐</span>
+                <h1>Cipher Explorer</h1>
+            </div>
+            <div class="theme-toggle">
+                <button id="themeSwitcher" title="Ganti Tema">
+                    <span class="mode-icon">🌙</span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <section class="config-panel card">
+                <div class="form-group">
+                    <label for="algoSelect">Pilih Algoritma</label>
+                    <select id="algoSelect">
+                        <optgroup label="Klasik">
+                            <option value="caesar">Caesar Cipher</option>
+                            <option value="vigenere">Vigenère Cipher</option>
+                            <option value="affine">Affine Cipher</option>
+                            <option value="hill">Hill Cipher (2x2)</option>
+                            <option value="playfair">Playfair Cipher</option>
+                        </optgroup>
+                        <optgroup label="Modern">
+                            <option value="aes">AES-128 (CBC)</option>
+                            <option value="rsa">RSA-2048</option>
+                        </optgroup>
+                        <optgroup label="Hashing">
+                            <option value="sha256">SHA-256</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div id="algoWarning" class="warning-banner hidden">
+                    <span class="warn-icon">⚠️</span>
+                    <p>Algoritma ini tergolong klasik dan tidak lagi aman untuk standar keamanan modern.</p>
+                </div>
+
+                <div class="inputs-grid">
+                    <div class="form-group text-input">
+                        <label for="mainInput">Input Teks</label>
+                        <textarea id="mainInput" placeholder="Masukkan pesan di sini..."></textarea>
+                    </div>
+
+                    <div id="dynamicParams" class="params-container">
+                        <!-- Parameter dinamis akan muncul di sini via JS -->
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button id="encryptBtn" class="btn primary">Enkripsi</button>
+                    <button id="decryptBtn" class="btn secondary">Dekripsi</button>
+                    <button id="hashBtn" class="btn primary hidden">Generate Hash</button>
+                </div>
+            </section>
+
+            <section class="results-panel">
+                <div class="tabs">
+                    <button class="tab-link active" data-tab="result">Hasil Akhir</button>
+                    <button class="tab-link" data-tab="steps">🧮 Langkah Perhitungan</button>
+                    <button class="tab-link" data-tab="analysis">📊 Analisis Frekuensi</button>
+                </div>
+
+                <div id="result" class="tab-content active card">
+                    <div class="output-header">
+                        <h3>Result</h3>
+                        <button id="copyBtn" class="btn-icon" title="Salin">📋</button>
+                    </div>
+                    <div id="outputText" class="output-area">Hasil akan muncul di sini...</div>
+                </div>
+
+                <div id="steps" class="tab-content card">
+                    <h3>Langkah-langkah Detail</h3>
+                    <div id="stepsContent" class="steps-area">
+                        Pilih algoritma dan tekan Enkripsi/Dekripsi untuk melihat detail perhitungan.
+                    </div>
+                </div>
+
+                <div id="analysis" class="tab-content card">
+                    <div class="analysis-header">
+                        <h3>Analisis Frekuensi Karakter</h3>
+                        <p class="input-helper">Perbandingan frekuensi teks saat ini dengan standar Bahasa Indonesia.</p>
+                    </div>
+                    
+                    <div class="charts-container">
+                        <div class="chart-wrapper">
+                            <h4>Teks Saat Ini</h4>
+                            <div id="currentFreqChart" class="freq-chart">
+                                <!-- Bars will be generated here -->
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <h4>Referensi (B. Indonesia)</h4>
+                            <div id="refFreqChart" class="freq-chart">
+                                <!-- Bars will be generated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Cipher Explorer - Dibuat untuk cinta tanpa tekanan apapun.</p>
+        </footer>
+    </div>
+
+    <div id="loader" class="loader-overlay hidden">
+        <div class="spinner"></div>
+        <p>Memproses...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
